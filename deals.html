@@ -7,7 +7,6 @@
 <link rel="manifest" href="manifest.json">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-[hidden]{display:none!important}
 body{background:#F5F5F7;color:#1D1D1F;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",sans-serif;font-size:17px;line-height:1.35;font-variant-numeric:tabular-nums;overflow-x:hidden}
 .wrap{max-width:1120px;margin:0 auto;padding:6px 10px 40px;width:100%}
 .offline-bar{display:none;background:#1D1D1F;color:#FFFFFF;font-size:13px;padding:8px 12px;text-align:center}
@@ -20,9 +19,8 @@ h1{font-size:28px;font-weight:700;line-height:1.08;letter-spacing:-0.02em}
 .pill{flex:0 0 auto;border:1px solid #D2D2D7;background:#FFFFFF;color:#1D1D1F;border-radius:999px;padding:4px 10px;font-size:13px;font-weight:600;cursor:pointer;line-height:1.15}
 .pill.active{background:#1D1D1F;color:#FFFFFF;border-color:#1D1D1F}
 .notice{background:#FFFFFF;border:1px solid #D2D2D7;border-radius:12px;padding:8px 10px;margin-bottom:6px;font-size:13px;color:#6E6E73}
-.grid,#moreList{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;align-items:start}
-#moreList .empty{grid-column:1/-1}
-.card{background:#FFFFFF;border:1px solid #D2D2D7;border-radius:14px;padding:9px 12px;min-width:0;overflow:hidden}
+.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:6px}
+.card{background:#FFFFFF;border:1px solid #D2D2D7;border-radius:14px;padding:7px 11px;min-width:0;overflow:hidden}
 .card.hit{border-color:#1D1D1F;border-width:2px}
 .card-top{display:flex;justify-content:space-between;align-items:center;gap:6px;min-width:0}
 .badge{font-size:13px;color:#6E6E73;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
@@ -34,36 +32,10 @@ h1{font-size:28px;font-weight:700;line-height:1.08;letter-spacing:-0.02em}
 .price{font-size:28px;font-weight:700;line-height:1.05}
 .off{font-size:17px;font-weight:700;color:#D70015}
 .rrp{font-size:13px;color:#6E6E73;text-decoration:line-through;white-space:nowrap}
-.lv{font-size:13px;font-weight:700;border-radius:6px;padding:2px 8px;border:1px solid #1D1D1F}
-.lv.god{background:#1D1D1F;color:#FFFFFF}
-.tr{display:flex;align-items:center;gap:12px;margin-top:7px}
-.tag{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:62px;border-radius:10px;padding:4px 8px;font-size:13px;font-weight:600;line-height:1.2;background:#F5F5F7;color:#1D1D1F}
-.tag b{font-size:17px;font-weight:700;white-space:nowrap}
-.tag.low,.tag.near{background:#1A7F37;color:#FFFFFF}
-.tag.high{background:#C2410C;color:#FFFFFF}
-.up{color:#C2410C}.dn{color:#1A7F37}
-.tag.low b,.tag.near b,.tag.high b{color:inherit}
-.trend{position:relative;flex:1;height:30px;margin:5px 6px 15px 2px;min-width:0}
-.trend svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.trend i{position:absolute;width:11px;height:11px;border-radius:50%;margin:-5.5px 0 0 -5.5px;background:#6E6E73;border:2px solid #FFFFFF}
-.trend i.low,.trend i.near{background:#1A7F37}.trend i.high{background:#C2410C}
-.trend i.lo{background:#FFFFFF;border:2px solid #1A7F37;width:9px;height:9px;margin:-4.5px 0 0 -4.5px}
-.trend em{position:absolute;top:100%;margin-top:4px;transform:translateX(-50%);font-style:normal;font-size:13px;font-weight:600;color:#1A7F37;line-height:1}
-.acts{display:flex;align-items:center;gap:6px;margin-top:6px}
-.act{border:0;background:#F5F5F7;color:#1D1D1F;border-radius:999px;padding:5px 11px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit}
-.act.on{background:#1D1D1F;color:#FFFFFF}
-.panel{display:none;margin-top:8px;border-top:1px solid #D2D2D7}
-.panel.open{display:block}
-.panel table{width:100%;border-collapse:collapse;font-size:13px}
-.panel td{padding:6px 0;border-bottom:1px solid #F5F5F7}
-.panel td+td{padding-left:10px}
-.panel td:nth-child(2){font-size:17px;font-weight:700}
-.panel td:nth-child(3){font-weight:700;white-space:nowrap}
-.panel td:last-child{color:#6E6E73;text-align:right}
-.panel a{color:#1D1D1F;font-weight:600}
-.cd{display:inline-block;background:#1D1D1F;color:#FFFFFF;border-radius:6px;padding:2px 8px;font-weight:600}
-.cd b{font-size:17px}
-.old{display:inline-block;background:#C2410C;color:#FFFFFF;border-radius:6px;padding:2px 8px;font-weight:700}
+.bar-wrap{margin-top:4px}
+.bar-track{height:4px;background:#D2D2D7;border-radius:2px;position:relative}
+.bar-dot{width:8px;height:8px;border-radius:50%;background:#1D1D1F;position:absolute;top:-2px}
+.bar-labels{display:none;justify-content:space-between;font-size:13px;color:#6E6E73;margin-top:4px}
 .meta-row{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:4px;min-width:0}
 .extra{font-size:13px;color:#1D1D1F;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .store{font-size:13px;color:#6E6E73;white-space:nowrap;flex-shrink:0}
@@ -89,11 +61,10 @@ footer a{color:#1D1D1F;text-decoration:none;font-weight:600}
   .wrap{padding:18px 20px 48px}
   h1,.price{font-size:34px}
   .title,.off,.sec-title{font-size:18px}
-  .lv,.tag,.trend em,.act,.panel table,.sub,.pill,.notice,.badge,.stock,.spec,.rrp,.extra,.cold,.store,.btn,.ctl,.st-item,.empty,footer{font-size:14px}
-  .grid,#moreList{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+  .sub,.pill,.notice,.badge,.stock,.spec,.rrp,.bar-labels,.extra,.cold,.store,.btn,.ctl,.st-item,.empty,footer{font-size:14px}
+  .grid{grid-template-columns:repeat(3,1fr);gap:16px}
   .card{padding:16px 18px}
-  .trend{height:44px}
-  .tag b,.panel td:nth-child(2),.cd b{font-size:18px}
+  .bar-labels{display:flex}
   .title,.spec,.extra,.cold{white-space:normal}
   .price-row{margin-top:10px}
   .meta-row{margin-top:10px;padding-top:8px;border-top:1px solid #D2D2D7}
@@ -105,14 +76,14 @@ footer a{color:#1D1D1F;text-decoration:none;font-weight:600}
 <div class="wrap">
   <header>
     <h1>Meta 眼镜澳洲捡漏</h1>
-    <div id="saleSub" class="sub"></div>
+    <div id="saleSub" class="sub">澳洲全网第三方比价 · 按官方原价算折扣</div>
   </header>
   <nav class="pills" id="seriesPills"></nav>
   <div id="emptyNotice"></div>
   <section class="grid" id="heroGrid"></section>
 
   <section class="sec">
-    <div class="sec-title">全部</div>
+    <div class="sec-title">全澳比价与心里价提醒（免登录）</div>
     <div class="filters">
       <select id="fGen" class="ctl"><option value="">全部系列</option></select>
       <select id="fLv" class="ctl"><option value="">全部价位</option><option value="神漏">只看神漏</option><option value="漏">神漏 + 好价</option></select>
@@ -127,11 +98,11 @@ footer a{color:#1D1D1F;text-decoration:none;font-weight:600}
   </section>
 
   <section class="sec">
-    <div class="sec-title">刚错过</div>
+    <div class="sec-title">刚错过的低价</div>
     <div id="goneList"></div>
   </section>
 
-  <section class="sub-box" hidden><!-- 发件服务还没接，先不显示，免得收了邮箱却发不出 -->
+  <section class="sub-box">
     <div class="sec-title">神漏邮件提醒（免登录 · 一键退订）</div>
     <div class="filters">
       <input id="emailIn" class="ctl" type="email" placeholder="输入邮箱，降到神漏或心里价发你">
@@ -141,8 +112,8 @@ footer a{color:#1D1D1F;text-decoration:none;font-weight:600}
   </section>
 
   <footer>
-    <span>以店家结账价为准</span>
-    <a id="fullLink" href="./">完整比价表 ›</a>
+    <span>价格与库存随时变动，以商家结账页为准。OPSM、Amazon AU、RunDNA 因网站限制暂未直连。</span>
+    <a id="fullLink" href="./">查看完整比价表</a>
   </footer>
 </div>
 <script>
@@ -179,15 +150,7 @@ syncOnline();
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));}
 function lvRank(lv){return lv==="神漏"?2:(lv==="好价"?1:0);}
 
-(function head(){   // 倒数和「几小时前更新」按打开的时间算，网页放几天也不会说错
-  const el=document.getElementById("saleSub"), day=86400e3, mel=new Date(new Date().toLocaleString("en-US",{timeZone:"Australia/Melbourne"})), t0=new Date(mel.getFullYear(),mel.getMonth(),mel.getDate());
-  const at=x=>{const p=String(x).split("-").map(Number);return new Date(p[0],p[1]-1,p[2]);}, e=D.event||{}, nm=((e.name||"").match(/^[A-Za-z' ]+/)||[e.name||""])[0].trim();
-  let h="";
-  if(e.start){const a=Math.round((at(e.start)-t0)/day), b=Math.round((at(e.end)-t0)/day); if(a>0) h=`<span class="cd">${esc(nm)} <b>${a}</b> 天</span> `; else if(b>=0) h=`<span class="cd">${esc(nm)} 剩 <b>${b+1}</b> 天</span> `;}
-  const hr=(Date.now()-Date.parse(D.batch))/36e5;
-  h+=hr>=8?`<span class="old">${hr<48?Math.floor(hr)+" 小时":Math.floor(hr/24)+" 天"}没更新</span>`:`${esc(D.at)} 更新`;
-  el.innerHTML=h;
-})();
+document.getElementById("saleSub").textContent = (D.sale ? D.sale + " · " : "") + "按官方原价算折扣";
 document.getElementById("fullLink").href = D.full || "./";
 
 const fGen=document.getElementById("fGen"),fLv=document.getElementById("fLv"),fTier=document.getElementById("fTier"),
@@ -207,49 +170,43 @@ function initFilters(){
 }
 initFilters();
 
-// D215 走势：全澳当时最低价（款式 × 镜片，不分颜色），口径见 tools/price_trend.py。少写字：绿 = 便宜，橙 = 贵，红 = 折扣
-const N = v => Math.round(v);
-const TAG = {low:"最低",near:"近最低",mid:"平常",high:"偏贵"};
-function arrow(d){return d>0?"▲"+N(d):"▼"+N(-d);}
-function full(h){return (h.chg==null?"没变过价":(h.days<1?"今天":h.days+" 天前")+"从 A$"+N(h.prev)+(h.chg>0?" 涨到 ":" 降到 ")+"A$"+N(h.pts[h.pts.length-1][1]))+"；"+h.t;}
-function trHtml(h){
-  if(!h || !h.pts || !TAG[h.v]) return "";
-  const bf=h.v==="low" && Math.min(...h.pts.map(x=>x[1]))<h.pts[h.pts.length-1][1]*0.99;   // 黑五有过更低的
-  const tag=`<span class="tag ${h.v}" title="${esc(full(h))}">${bf?"平时最低":TAG[h.v]}${h.chg==null?"":`<b class="${h.chg>0?"up":"dn"}">${arrow(h.chg)}</b>`}</span>`;
-  const p=h.pts, ps=p.map(x=>x[1]), lo=Math.min(...ps), hi=Math.max(...ps);
-  if(p.length<2 || hi<=lo) return `<div class="tr">${tag}</div>`;
-  const max=p[0][4]||1, x=a=>100-100*a/max, y=v=>100-100*(v-lo)/(hi-lo), n=p.length-1, li=ps.lastIndexOf(lo);
-  let d=`M${x(p[0][4])} ${y(p[0][1])}`; for(let i=1;i<=n;i++) d+=`H${x(p[i][4])}V${y(p[i][1])}`; d+="H100";
-  const lx=x(p[li][4]), low=li<n?`<i class="lo" style="left:${lx}%;top:100%"></i><em style="left:${Math.max(7,Math.min(93,lx))}%">${N(lo)}</em>`:"";
-  return `<div class="tr">${tag}<div class="trend" role="img" aria-label="${esc(full(h))}"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="${d}" fill="none" stroke="#D2D2D7" stroke-width="3" vector-effect="non-scaling-stroke"/></svg>${low}<i class="${h.v}" style="left:100%;top:${y(ps[n])}%"></i></div></div>`;
-}
-function histRows(h){
-  const p=h.pts;
-  return "<table>"+p.map((x,i)=>{const d=i?x[1]-p[i-1][1]:0;return `<tr><td>${esc(x[0])}</td><td>${N(x[1])}</td><td class="${d>0?"up":"dn"}">${d?arrow(d):""}</td><td>${esc(x[2])}</td></tr>`;}).reverse().join("")+"</table>";
-}
-function storeRows(c){
-  return "<table>"+(c.stores||[]).map(s=>`<tr><td>${esc(s.store)}</td><td>${N(s.price)}</td><td class="off" style="font-size:inherit">${s.pct>0?"-"+s.pct+"%":""}</td><td><a href="${esc(s.url)}" target="_blank" rel="noopener">去买</a></td></tr>`).join("")+"</table>";
-}
-function lvHtml(c, hit){
-  return (hit?'<span class="lv god">到价</span>':"")+(c.level==="神漏"?'<span class="lv god">神漏</span>':c.level==="好价"?'<span class="lv">好价</span>':"");
+function barHtml(c){
+  const u = (c.usual && c.usual.price) || (c.low && c.low.price);
+  if(!u || !c.official) return '<div class="sub">新款刚上市，暂无历史底价参考</div>';
+  const lo=Math.min(u, c.price), hi=c.official;
+  const pct=hi>lo?Math.max(0,Math.min(100,Math.round(((c.price-lo)/(hi-lo))*100))):0;
+  return `<div class="bar-wrap"><div class="bar-track"><div class="bar-dot" style="left:calc(${pct}% - 4px)"></div></div><div class="bar-labels"><span>除黑五外最低 A$${Math.round(u)}</span><span>官方 A$${Math.round(c.official)}</span></div></div>`;
 }
 
-function heroCardHtml(c, i){
-  const k = c.gen+"|"+c.style+"|"+c.tier, id="c"+i;
+function badgeText(c, hit){
+  const pre = hit ? "已到心里价 · " : "";
+  if(c.level==="神漏") return pre + "神漏 · 除黑五外最低价";
+  if(c.level==="好价") return pre + "好价 · 接近近期低位";
+  return pre + "今日在售最低";
+}
+
+function heroCardHtml(c){
+  const k = c.gen+"|"+c.style+"|"+c.tier;
   const hit = TARGETS[k] && c.price <= TARGETS[k];
-  const net = String(c.extra||"").match(/^(.+?)叠 .*到手 A\$(\d+)/);   // 「新客叠 … · 到手 A$338」→「新客到手 338」
-  const cold = c.cold && c.hot_c && c.cold.what !== c.what && c.cold.price < c.price ? `<div class="cold">${esc(c.cold.what)} <b>${N(c.cold.price)}</b> <a href="${esc(c.cold.url)}" target="_blank" rel="noopener">去买</a></div>` : "";
-  const n=(c.stores||[]).length, hist=c.h && c.h.pts && c.h.pts.length>1;
+  const validCold = c.cold && c.hot_c && c.cold.what !== c.what && c.cold.price < c.price;
+  const cold = validCold ? `<div class="cold">冷门更省：${esc(c.cold.what)} A$${Math.round(c.cold.price)} (-${c.cold.pct}%) · <a href="${esc(c.cold.url)}" target="_blank" rel="noopener">去 ${esc(c.cold.store)}</a></div>` : "";
   return `<article class="card ${hit?"hit":""}">
-    <div class="card-top"><div class="title">${esc(c.gen)} ${esc(c.style)}</div><span style="display:flex;gap:4px">${lvHtml(c, hit)}</span></div>
-    <div class="spec">${esc(c.what)}</div>
+    <div class="card-top"><span class="badge">${esc(badgeText(c, hit))}</span><span class="stock">${esc(c.stock_ret || "现货 · 退换见商家页")}</span></div>
+    <div class="title">${esc(c.gen)} ${esc(c.style)} · ${esc(c.what)}</div>
+    <div class="spec">${esc(c.tier)}${c.size?" · "+esc(c.size):""}</div>
     <div class="price-row">
-      <div class="price-main"><span class="price">$${N(c.price)}</span>${c.pct>0?`<span class="off">-${c.pct}%</span>`:""}${c.official&&c.pct>0?`<span class="rrp">${N(c.official)}</span>`:""}</div>
-      <a class="btn" href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.store)} ›</a>
+      <div class="price-main">
+        <span class="price">A$${Math.round(c.price)}</span>
+        ${c.pct>0?`<span class="off">-${c.pct}%</span>`:""}
+        ${c.official?`<span class="rrp">A$${Math.round(c.official)}</span>`:""}
+      </div>
+      <a class="btn" href="${esc(c.url)}" target="_blank" rel="noopener">去买</a>
     </div>
-    ${trHtml(c.h)}
-    <div class="acts">${hist?`<button class="act" type="button" data-p="${id}h">历史</button>`:""}${n>1?`<button class="act" type="button" data-p="${id}s">${n} 家</button>`:""}<button class="act" type="button" data-t="${esc(k)}">${TARGETS[k]?"♥ "+TARGETS[k]:"♡ 心里价"}</button>${net?`<span class="stock" style="margin-left:auto" title="${esc(c.extra)}">${esc(net[1])}到手 <b>${net[2]}</b></span>`:""}</div>
-    ${hist?`<div class="panel" id="${id}h">${histRows(c.h)}</div>`:""}${n>1?`<div class="panel" id="${id}s">${storeRows(c)}</div>`:""}
+    ${barHtml(c)}
+    <div class="meta-row">
+      <span class="extra">${esc(c.extra || "今天没有能叠加的码、会员价或返现")}</span>
+      <span class="store">${esc(c.store)}</span>
+    </div>
     ${cold}
   </article>`;
 }
@@ -263,11 +220,10 @@ function setTarget(k){
   render();
 }
 
-document.addEventListener("click",e=>{
-  const b=e.target.closest(".act"); if(!b) return;
-  if(b.dataset.t!=null) return setTarget(b.dataset.t);
-  const el=document.getElementById(b.dataset.p); if(el) b.classList.toggle("on", el.classList.toggle("open"));
-});
+function toggleStores(id){
+  const el=document.getElementById(id);
+  if(el) el.classList.toggle("open");
+}
 
 function render(){
   const g=fGen.value, lv=fLv.value, tr=fTier.value, bud=parseFloat(fBud.value)||0, st=fStore.value, so=fSort.value, q=fQ.value.trim().toLowerCase();
@@ -298,19 +254,19 @@ function render(){
 
   // 空状态 4：某系列全澳主流第三方暂缺货
   if(!list.length && g && !lv && !tr && !bud && !st && !q){
-    heroGrid.innerHTML = '<div class="empty">暂时缺货</div>';
+    heroGrid.innerHTML = '<div class="empty">该系列目前全澳主流第三方暂缺货，补货或降价后自动显示</div>';
     moreList.innerHTML = "";
     return;
   }
   // 空状态 2：筛选无结果
   if(!list.length){
-    heroGrid.innerHTML = '<div class="empty">没有符合的</div>';
+    heroGrid.innerHTML = '<div class="empty">没有符合条件的款式，点「清空」查看全部在售款</div>';
     moreList.innerHTML = "";
     return;
   }
   // 空状态 1：全澳暂无 25% 以上真折扣
   if(!list.some(c=>(c.pct||0)>=25)){
-    emptyNotice.innerHTML = '<div class="notice">今天没有 25% 以上的折扣</div>';
+    emptyNotice.innerHTML = '<div class="notice">今天全澳暂无 25% 以上真折扣，可点下方看全部在售最低价，或设个心里价降价通知你</div>';
   }
 
   // 未确认颜色/尺寸不进首屏前 3
@@ -319,8 +275,21 @@ function render(){
   const heroItems = okTop.slice(0, 3);
   const moreItems = okTop.slice(3).concat(restTop);
 
-  heroGrid.innerHTML = heroItems.length ? heroItems.map((c,i)=>heroCardHtml(c,i)).join("") : '<div class="empty">今天没有 25% 以上的折扣</div>';
-  moreList.innerHTML = moreItems.map((c,i)=>heroCardHtml(c,i+3)).join("");
+  heroGrid.innerHTML = heroItems.length ? heroItems.map(heroCardHtml).join("") : '<div class="empty">今天全澳暂无 25% 以上真折扣，可点下方看全部在售最低价，或设个心里价降价通知你</div>';
+  moreList.innerHTML = moreItems.length ? moreItems.map((c,i)=>{
+    const k=c.gen+"|"+c.style+"|"+c.tier, sid="st_"+i;
+    const stRows=(c.stores||[]).map(s=>`<div class="st-item"><span>${esc(s.store)} · ${esc(s.what)}</span><span>A$${Math.round(s.price)} ${s.pct>0?"(-"+s.pct+"%)":""} · <a href="${esc(s.url)}" target="_blank" rel="noopener">去买</a></span></div>`).join("");
+    return `<div class="list-row"><div class="row-head">
+      <div><div class="title">${esc(c.gen)} ${esc(c.style)} · ${esc(c.tier)}</div><div class="spec">${esc(c.what)} · ${esc(c.size)} · ${esc(c.store)} · ${esc(c.extra||"今天没有能叠加的码、会员价或返现")}</div></div>
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+        <span class="title">A$${Math.round(c.price)}</span>
+        ${c.pct>0?`<span class="off">-${c.pct}%</span>`:""}
+        <button class="pill" type="button" onclick="toggleStores('${sid}')">全澳 ${(c.stores||[]).length} 家</button>
+        <button class="pill" type="button" onclick="setTarget('${esc(k)}')">${TARGETS[k]?"心里价 A$"+TARGETS[k]:"设心里价"}</button>
+        <a class="btn" href="${esc(c.url)}" target="_blank" rel="noopener">去买</a>
+      </div>
+    </div><div id="${sid}" class="row-stores">${stRows}</div></div>`;
+  }).join("") : '<div class="empty">当前筛选结果已全部展示在上方</div>';
 }
 
 window.__applyFixture = function(nextData, opts){
@@ -359,7 +328,7 @@ document.getElementById("emailBtn").addEventListener("click",()=>{
   document.getElementById("emailMsg").textContent=(v&&v.includes("@"))?"已记录本地订阅意向（待接入正式发件服务后生效）":"请输入有效邮箱地址";
 });
 
-document.getElementById("goneList").innerHTML = (D.gone||[]).length ? '<div class="card"><div class="panel open" style="margin:0;border:0"><table>'+D.gone.map(m=>`<tr><td><b>${esc(m.gen)} ${esc(m.style)}</b></td><td>${N(m.price)}</td><td class="off" style="font-size:inherit">-${m.pct}%</td><td>${esc(m.store)}</td></tr>`).join("")+"</table></div></div>" : "";
+document.getElementById("goneList").innerHTML = (D.gone||[]).length ? D.gone.map(m=>`<div class="list-row"><div class="row-head"><div><div class="title">${esc(m.gen)} ${esc(m.style)}</div><div class="spec">${esc(m.store)} · 撑了 ${m.hours} 小时</div></div><div><span class="title">A$${Math.round(m.price)}</span> <span class="off">-${m.pct}%</span></div></div></div>`).join("") : '<div class="empty">近 48 小时暂无刚结束的 30% 以上大漏</div>';
 
 render();
 if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(()=>{});}
