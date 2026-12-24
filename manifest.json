@@ -1,0 +1,8 @@
+{
+  "name": "Meta 眼镜澳洲捡漏",
+  "short_name": "Meta捡漏",
+  "start_url": "./deals.html",
+  "display": "standalone",
+  "background_color": "#F5F5F7",
+  "theme_color": "#1D1D1F"
+}
